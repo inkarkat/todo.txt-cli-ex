@@ -11,7 +11,7 @@
 #
 # REMARKS:
 #
-# COPYRIGHT: (C) 2012-2024 Ingo Karkat
+# COPYRIGHT: (C) 2012-2026 Ingo Karkat
 #   This program is free software; you can redistribute it and/or modify it
 #   under the terms of the GNU General Public License.
 #   See http://www.gnu.org/copyleft/gpl.txt
@@ -22,32 +22,36 @@
 action=$1
 shift
 
+readonly CONFIG_DIR="${TODOTXT_CHEAT_HINT_DIR:-$(dirname -- "$TODOTXT_CFG_FILE")}"
+
 [ "$action" = "usage" ] && {
     echo "    $(basename $0) [pri|marker|syntax]"
     echo "      Print a cheat sheet for the use of priorities, defined markers, and"
     echo "      general todo.txt syntax in the context of the todo.txt-ex extensions."
+    echo "      You can add custom instructions to each section by creating files named"
+    echo "      cheat-{priority,marker,syntax}.txt in the todo.sh config directory /"
+    echo "      \$TODOTXT_CHEAT_HINT_DIR; currently $CONFIG_DIR"
     echo ""
     exit
 }
 
 : ${COLOR_CHEATSHEET_HEADER='\\033[1;47m'}
 
+printCustomHintFor()
+{
+    local what="${1:?}"; shift
+    local hintFilespec="${CONFIG_DIR}/cheat-${what}.txt"
+    if [ -r "$hintFilespec" ]; then
+        echo
+        cat -- "$hintFilespec"
+    fi
+}
+
 priorityHelp()
 {
-    sort <<EOF
-(A) top priority:  do ASAP
-(B) must priority: important and work-related tasks, to be done soon
-(C) want priority: private or side tasks, to be done if time permits
-(D) to be deleted
-(O) opportunity:   optional, stretch goals that may be done opportunistically
-(P) progressing:   started tasks, only a step away from completion
-(Q) qualified:     already committed to, should be started soon
-(R) regular:       routine tasks, to be done regularly over a longer period
-(T) to be trashed${TODOTXT_CHEAT_CUSTOM_PRIORITIES:+
-}${TODOTXT_CHEAT_CUSTOM_PRIORITIES}
-EOF
     [ -z "$TODOTXT_WHAT_PRIORITIES" ] || echo "Priorities $TODOTXT_WHAT_PRIORITIES are included in the todo.sh what output."
     [ -z "$TODOTXT_SUMMARY_PRIORITIES" ] || echo "Priorities $TODOTXT_SUMMARY_PRIORITIES are included in the todo.sh summary output."
+    printCustomHintFor priority
 }
 
 markerHelp()
@@ -84,34 +88,18 @@ Relative task references in the form .-2 and .+1 are converted to absolute task
 numbers on add.
 
 {weekly} or {every two weeks} recurrences
-
-[Assignee]
-R:Robert A:Albert C:Claudia I:Ingo
 EOF
+    printCustomHintFor marker
 }
 
 syntaxHelp()
 {
     cat <<EOF
-+project +project-subproject
-For subprojects use +project-subproj1, not +project +subproj1:
-    $ todo.sh ls +project\  # list all +project that do not have a subproject
-    $ todo.sh ls +project   # get a flat list
-    $ todo.sh pv +project   # grouped by subproject
-
-@context: lowercase @places, capitalized @People @IngoK, email @you@gmail.com
-
-2010-09-15 is the entry date and prefered date format
-
 tasks can have trailing Unix-style comments # by convention
 x done tasks can have a comment => explaining why/how it was done
 X trashed tasks can have a comment => explaining why it was trashed
-
-tasks "can" use *basic* common 'markup' for _formatting_.
-
-Preferred ordering:
-(P) 2010-09-15 +project1 @context1 place task description here t:2010-10-10 w:42
 EOF
+    printCustomHintFor syntax
 }
 
 if [ $# -eq 0 ]; then
