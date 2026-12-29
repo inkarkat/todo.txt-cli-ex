@@ -37,13 +37,9 @@ typeset -a replacements=()
 buildReplacement()
 {
     cleaninput
-    input=${input//%/\\%}
-    # Above takes care of the replacement; for the pattern, we only have to escape
-    # the substitution delimiter, as it's supposed to be an sed regexp.
-    # Note: Use a substitution delimiter that has no special meaning as a regexp
-    # symbol. For example, "|" causes problems when it is contained in pattern
-    # (e.g. /\(^\| \)/), and then mistakenly double-escaped.
-    replacements+=(-e "s%${pattern//%/\\%}%${input}%g")
+    # Above takes care of the replacement; for the pattern, a control character as
+    # the separator means that nothing in it has to be escaped.
+    replacements+=(-e "s${TODOTXT_SED_SEP}${pattern}${TODOTXT_SED_SEP}${input//$TODOTXT_SED_SEP/\\$TODOTXT_SED_SEP}${TODOTXT_SED_SEP}g")
     [ -z "$input" ] || whatReplacement='replacements'
 }
 
