@@ -23,10 +23,10 @@ action=$1
 shift
 
 [ "$action" = "usage" ] && {
-    echo "    $(basename $0) [TERM...]"
+    echo "    $(basename $0) [[-]TERM...]"
     echo "      Adds a done task specified by TERM(s) as an open task again."
     echo "      When multiple tasks are found, queries which task to choose."
-    echo "    $(basename $0) NR [NR ...] [TERM...]"
+    echo "    $(basename $0) NR [NR ...] [[-]TERM...]"
     echo "      Adds done, but not yet archived task(s) from todo.txt line NR as open"
     echo "      task(s)."
     echo ""

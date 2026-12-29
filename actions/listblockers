@@ -23,10 +23,10 @@ action=$1
 shift
 
 [ "$action" = "usage" ] && {
-    echo "    $(basename $0) [TERM...]"
-    echo "    lsblockers [TERM...]"
+    echo "    $(basename $0) [[-]TERM...]"
+    echo "    lsblockers [[-]TERM...]"
     echo "      Lists all the wait reasons (w:... markers) in open tasks."
-    echo "      If TERM specified, considers only tasks that contain TERM(s)."
+    echo "      If TERM specified, considers only tasks that [not] contain TERM(s)."
     echo ""
     exit
 }

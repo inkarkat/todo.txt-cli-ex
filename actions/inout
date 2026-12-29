@@ -23,10 +23,10 @@ action=$1
 shift
 
 [ "$action" = "usage" ] && {
-    echo "    $(basename $0) [-s] [DATE] [TERM...]"
-    echo "    io [-s] [DATE] [TERM...]"
+    echo "    $(basename $0) [-s] [DATE] [[-]TERM...]"
+    echo "    io [-s] [DATE] [[-]TERM...]"
     echo "      Shows tasks added or done today (or on [DATE])."
-    echo "      If TERM specified, considers only tasks that contain TERM(s)."
+    echo "      If TERM specified, considers only tasks that [not] contain TERM(s)."
     echo "      With -s, show just the summary."
     echo ""
     exit

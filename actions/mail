@@ -23,8 +23,8 @@ action=$1
 shift
 
 [ "$action" = "usage" ] && {
-    echo "    $(basename $0) [-t] [-e | -m MESSAGE] TERM..."
-    echo "      Sends all tasks that aren't done yet and contain TERM(s),"
+    echo "    $(basename $0) [-t] [-e | -m MESSAGE] [-]TERM..."
+    echo "      Sends all tasks that aren't done yet and [not] contain TERM(s),"
     echo "      putting the tasks into the email body."
     echo "    $(basename $0) [-t] [-e | -m MESSAGE] NR [NR ...]"
     echo "      Sends all tasks on lines NR, putting the tasks into the email body."
@@ -44,7 +44,7 @@ shift
     exit
 }
 
-errmsg="usage: $TODO_SH $(basename $0) [-t] [-e | -m MESSAGE] TERM... | NR [NR ...] | -s NR"
+errmsg="usage: $TODO_SH $(basename $0) [-t] [-e | -m MESSAGE] [-]TERM... | NR [NR ...] | -s NR"
 : ${TODOTXT_MAIL_MARKER_PATTERN:='^[wRACI]:\([[:upper:]]\|.\+@.\+\)$'}
 
 shopt -s extglob

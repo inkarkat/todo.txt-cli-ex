@@ -25,11 +25,11 @@ action=$1
 shift
 
 [ "$action" = "usage" ] && {
-    echo "    $(basename $0) [--both|--trashed] [--all|SRC] [-d|--date DATEGLOB [-d|--date ...]] [TERM...]"
+    echo "    $(basename $0) [--both|--trashed] [--all|SRC] [-d|--date DATEGLOB [-d|--date ...]] [[-]TERM...]"
     echo "      Prints statistics about the number of days that done (or trashed with"
     echo "      --trashed, or both with --both) tasks were active"
     echo "      [in SRC, or in todo.txt and done.txt and trash.txt with --all (like lsa)]"
-    echo "      [that match (any) DATEGLOB(s)] [that contain TERM(s)]."
+    echo "      [that match (any) DATEGLOB(s)] [that [not] contain TERM(s)]."
     statistics --legend-only | prefix $'\t'
     echo ""
     exit

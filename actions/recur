@@ -34,14 +34,14 @@ shift
     echo "    $(basename $0) NR off"
     echo "      Remove the recurrent scheduling of task on line NR."
     echo "      The task will still be scheduled once more."
-    echo "    $(basename $0) [list [TERM...]]"
-    echo "      List recurring tasks that contain TERM(s)."
+    echo "    $(basename $0) [list [[-]TERM...]]"
+    echo "      List recurring tasks that [not] contain TERM(s)."
     echo ""
     exit
 }
 
 shopt -s extglob
-errmsg="usage: $TODO_SH $(basename $0) [list [TERM...]]|[NR RELATIVEDATE|none|never|off]"
+errmsg="usage: $TODO_SH $(basename $0) [list [[-]TERM...]]|[NR RELATIVEDATE|none|never|off]"
 
 extractRecurDate()
 {

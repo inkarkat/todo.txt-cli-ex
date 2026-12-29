@@ -23,7 +23,7 @@ action=$1
 shift
 
 [ "$action" = "usage" ] && {
-    echo "    $(basename $0) [(-o|--offset N|--year YEAR) [-n|--years M]] [ACTION ...|TERM ...]"
+    echo "    $(basename $0) [(-o|--offset N|--year YEAR) [-n|--years M]] [ACTION ...|[-]TERM ...]"
     echo "      Show all tasks from todo.txt AND done.txt AND trash.txt / run ACTION with"
     echo "      a filter for tasks from the entire fully passed last [M] year[s] /"
     echo "      previous N'th year[s] / year YEAR [and M previous]."

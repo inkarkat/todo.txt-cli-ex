@@ -23,9 +23,10 @@ action=$1
 shift
 
 [ "$action" = "usage" ] && {
-    echo "    $(basename $0) [TERM...]"
+    echo "    $(basename $0) [[-]TERM...]"
     echo "      Displays all the lines in todo.txt AND done.txt AND trash.txt that"
-    echo "      contain TERM(s) sorted by added date. Tasks without a date come first."
+    echo "      [not] contain TERM(s) sorted by added date."
+    echo "      Tasks without a date come first."
     echo ""
     exit
 }

@@ -23,9 +23,9 @@ action=$1
 shift
 
 [ "$action" = "usage" ] && {
-    echo "    $(basename $0) [TERM...]"
+    echo "    $(basename $0) [[-]TERM...]"
     echo "      Displays all blocked tasks that wait for a precondition."
-    echo "      If TERM specified, lists only tasks that contain TERM(s)."
+    echo "      If TERM specified, lists only tasks that [not] contain TERM(s)."
     echo "    $(basename $0) for DEP-NR [DEP-NR ...]"
     echo "    $(basename $0) for REASON [REASON ...]"
     echo "      Displays all tasks that are blocked because of a dependency to"

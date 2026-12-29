@@ -25,10 +25,10 @@ shift
 
 [ "$action" = "usage" ] && {
     wrappedAction=$1
-    echo "    $(basename "$wrappedAction") [-a] [TERM...]"
+    echo "    $(basename "$wrappedAction") [-a] [[-]TERM...]"
     echo "      Show a textual report of open (and done with -a) tasks"
     echo "      for all $ITEM. "
-    echo "      If TERM specified, considers only tasks that contain TERM(s)."
+    echo "      If TERM specified, considers only tasks that [not] contain TERM(s)."
     echo "      Pass -x to todo.sh to suppress default filter(s)."
     echo ""
     exit

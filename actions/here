@@ -25,9 +25,9 @@ action=$1
 shift
 
 [ "$action" = "usage" ] && {
-    echo "    $(basename $0) [-s [NUM]] [TERM...]"
+    echo "    $(basename $0) [-s [NUM]] [[-]TERM...]"
     echo "      Displays all tasks with a context of the current ${TODOTXT_HERE_SCOPE_NAME}."
-    echo "      If TERM specified, lists only tasks that contain TERM(s)."
+    echo "      If TERM specified, lists only tasks that [not] contain TERM(s)."
     echo "      With -s, show just the summary, and the NUM last tasks."
     echo ""
     exit

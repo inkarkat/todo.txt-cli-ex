@@ -23,8 +23,8 @@ action=$1
 shift
 
 [ "$action" = "usage" ] && {
-    echo "    $(basename $0) [-a] [TERM...]"
-    echo "      Displays open (all with -a) tasks that contain TERM(s),"
+    echo "    $(basename $0) [-a] [[-]TERM...]"
+    echo "      Displays open (all with -a) tasks that [not] contain TERM(s),"
     echo "      sorted by added date. Tasks without a date are ignored."
     echo ""
     exit

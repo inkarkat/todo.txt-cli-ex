@@ -11,7 +11,7 @@
 #
 # REMARKS:
 #
-# COPYRIGHT: (C) 2010-2024 Ingo Karkat
+# COPYRIGHT: (C) 2010-2026 Ingo Karkat
 #   This program is free software; you can redistribute it and/or modify it
 #   under the terms of the GNU General Public License.
 #   See http://www.gnu.org/copyleft/gpl.txt
@@ -23,10 +23,10 @@ action=$1
 shift
 
 [ "$action" = "usage" ] && {
-    echo "    $(basename $0) [TERM...]"
-    echo "      Displays all open tasks that contain TERM(s)"
+    echo "    $(basename $0) [[-]TERM...]"
+    echo "      Displays all open tasks that [not] contain TERM(s)"
     echo "      sorted by priority with line numbers."
-    echo "    $(basename $0) NR [NR ...] [TERM...]"
+    echo "    $(basename $0) NR [NR ...] [[-]TERM...]"
     echo "      Displays task(s) on line(s) NR."
     echo ""
     exit

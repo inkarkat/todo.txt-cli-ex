@@ -24,9 +24,10 @@ action=$1
 shift
 
 [ "$action" = "usage" ] && {
-    echo "    $(basename $0) [(open|completed|all)-(projects|contexts) [...]] [TERM...]"
+    echo "    $(basename $0) [(open|completed|all)-(projects|contexts) [...]] [[-]TERM...]"
     echo "      Show a textual report of open and completed tasks for all projects and"
-    echo "      contexts. If TERM specified, considers only tasks that contain TERM(s)."
+    echo "      contexts. If TERM specified, considers only tasks that [not] contain"
+    echo "      TERM(s)."
     echo ""
     exit
 }

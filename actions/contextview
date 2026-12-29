@@ -15,7 +15,7 @@
 # SOURCE:
 #   https://github.com/the1ts/todo.txt-plugins/tree/master/actions/contextview
 #
-# COPYRIGHT: (C) 2010-2023 Ingo Karkat
+# COPYRIGHT: (C) 2010-2026 Ingo Karkat
 #            (C) 2009-2010 Paul Mansfield
 #   This program is free software; you can redistribute it and/or modify it
 #   under the terms of the GNU General Public License.
@@ -28,9 +28,9 @@ action=$1
 shift
 
 if [ "$action" = "usage" ]; then
-    echo "    $(basename $0) [-a] [TERM...]"
-    echo "    cv [-a] [TERM...]"
-    echo "      Show open (all with -a) tasks that contain TERM(s),"
+    echo "    $(basename $0) [-a] [[-]TERM...]"
+    echo "    cv [-a] [[-]TERM...]"
+    echo "      Show open (all with -a) tasks that [not] contain TERM(s),"
     echo "      grouped by context and displayed in priority order."
     echo "      If no TERM provided, displays entire todo.txt."
     echo ""
