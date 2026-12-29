@@ -83,8 +83,8 @@ do
         template="${BASH_REMATCH[2]}"
         if comment="$(evalFile <<<"$template" 2>/dev/null)"; then
             input="${body}${TODOTXT_COMMENT_SYMBOL}${comment}"
-            cleaninput "for sed"
-            sed -i.bak "$item s|^.*|${input}|" "$TODO_FILE" || exit $?
+            cleaninput 'for sed' "$TODOTXT_SED_SEP"
+            sed -i.bak "$item s${TODOTXT_SED_SEP}^.*${TODOTXT_SED_SEP}${input}${TODOTXT_SED_SEP}" "$TODO_FILE" || exit $?
         else
             printf 'TODO: Could not expand comment template:%s%s\n' "$TODOTXT_COMMENTTEMPLATE_SYMBOL" "$template"
         fi

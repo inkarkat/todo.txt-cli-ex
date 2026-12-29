@@ -11,7 +11,7 @@
 #
 # REMARKS:
 #
-# COPYRIGHT: (C) 2013-2024 Ingo Karkat
+# COPYRIGHT: (C) 2013-2026 Ingo Karkat
 #   This program is free software; you can redistribute it and/or modify it
 #   under the terms of the GNU General Public License.
 #   See http://www.gnu.org/copyleft/gpl.txt
@@ -77,8 +77,8 @@ filteredCombinedTodo=$(echo "$combinedTodo" | sed -e ':recurse' -e 's/\(^\| \)\(
 # surprising things to existing priorities and dates. To avoid surprises,
 # do the complete replacement of the line here.
 input=$filteredCombinedTodo
-cleaninput "for sed"
-sed -i.bak "$keepitem s|^.*|${input}|" "$TODO_FILE" || exit $?
+cleaninput 'for sed' "$TODOTXT_SED_SEP"
+sed -i.bak "$keepitem s${TODOTXT_SED_SEP}^.*${TODOTXT_SED_SEP}${input}${TODOTXT_SED_SEP}" "$TODO_FILE" || exit $?
 if [ $TODOTXT_VERBOSE -gt 0 ]; then
     echo "TODO: Combined tasks into:"
     echo "$keepitem $filteredCombinedTodo"
