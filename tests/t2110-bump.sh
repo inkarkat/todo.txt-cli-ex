@@ -11,6 +11,7 @@ cat > todo.txt <<EOF
 2011-08-08 mow the lawn
 2011-09-09 watch tv
 2011-10-10 clean the bike
+1 new test is failing !:1
 EOF
 
 test_todo_session 'bump without arguments' <<EOF
@@ -34,6 +35,10 @@ TODO: 3 was bumped for the first time.
 >>> todo.sh -p bump 1
 1 2011-08-08 mow the lawn !:2 and cut the trees
 TODO: 1 has now been bumped 2 times.
+
+>>> todo.sh -p bump 4
+4 1 new test is failing !:2
+TODO: 4 has now been bumped 2 times.
 EOF
 test_todo_session 'bump multiple NR' <<EOF
 >>> todo.sh -p bump 1 2,3

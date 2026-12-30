@@ -40,7 +40,7 @@ for item in ${*//,/ }; do
     bumpCnt=$(echo "$todo" | sed -ne 's/^\(.* \)\{0,1\}'"$TODOTXT_BUMP_MARKER"':\([0-9]\+\)\( .*\)\{0,1\}$/\2/p')
     if [ "$bumpCnt" ]; then
         newBumpCnt=$((bumpCnt + 1))
-        newtodo=$(echo "$todo" | sed -e 's/\(^\| '"${TODOTXT_BUMP_MARKER}:\\)${bumpCnt}"'\( \|$\)/\1'"$newBumpCnt"'\2/')
+        newtodo=$(echo "$todo" | sed -e 's/\(^\| \)'"${TODOTXT_BUMP_MARKER}:${bumpCnt}"'\( \|$\)/\1'"${TODOTXT_BUMP_MARKER}:${newBumpCnt}"'\2/')
     else
         newBumpCnt=1
         newtodo="$todo ${TODOTXT_BUMP_MARKER}:$newBumpCnt"
