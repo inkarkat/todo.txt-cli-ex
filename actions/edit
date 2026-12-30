@@ -89,8 +89,8 @@ else
     # surprising things to existing priorities and dates. To avoid surprises,
     # do the complete replacement of the line here.
     input=$newtodo
-    cleaninput "for sed"
-    sed -i.bak "$item s|^.*|${input}|" "$TODO_FILE" || exit $?
+    cleaninput 'for sed' "$TODOTXT_SED_SEP"
+    sed -i.bak "$item s${TODOTXT_SED_SEP}^.*${TODOTXT_SED_SEP}${input}${TODOTXT_SED_SEP}" "$TODO_FILE" || exit $?
     if [ $TODOTXT_VERBOSE -gt 0 ]; then
         echo "$item $todo"
         echo "TODO: Replaced task with:"

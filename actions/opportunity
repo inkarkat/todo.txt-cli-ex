@@ -11,7 +11,7 @@
 #
 # REMARKS:
 #
-# COPYRIGHT: (C) 2012-2013 Ingo Karkat
+# COPYRIGHT: (C) 2012-2026 Ingo Karkat
 #   This program is free software; you can redistribute it and/or modify it
 #   under the terms of the GNU General Public License.
 #   See http://www.gnu.org/copyleft/gpl.txt
@@ -55,8 +55,8 @@ do
     newtodo=$(echo "$todo" | sed -e 's| d:\([0-9]\{2,4\}[^A-Za-z0-9]\)\{2\}[0-9]\{2,4\}| '"d:${depriDate}|" -e t -e "s| *\$| d:${depriDate}|") || exit 1
 
     input=$newtodo
-    cleaninput "for sed"
-    sed -i.bak "$item s|^.*|${input}|" "$TODO_FILE" || exit $?
+    cleaninput 'for sed' "$TODOTXT_SED_SEP"
+    sed -i.bak "$item s${TODOTXT_SED_SEP}^.*${TODOTXT_SED_SEP}${input}${TODOTXT_SED_SEP}" "$TODO_FILE" || exit $?
 
     "$TODO_FULL_SH" pri "$item" O || exit $?
 done

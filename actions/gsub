@@ -43,13 +43,9 @@ replace()
     local pattern="${1:?}"; shift
     local input="${1?}"; shift
     cleaninput
-    input=${input//%/\\%}
-    # Above takes care of the replacement; for the pattern, we only have to escape
-    # the substitution delimiter, as it's supposed to be an sed regexp.
-    # Note: Use a substitution delimiter that has no special meaning as a regexp
-    # symbol. For example, "|" causes problems when it is contained in pattern
-    # (e.g. /\(^\| \)/), and then mistakenly double-escaped.
-    newtodo=$(echo "$newtodo" | sed "s%${pattern//%/\\%}%${input}%g") || exit 1
+    # Above takes care of the replacement; for the pattern, a control character as
+    # the separator means that nothing in it has to be escaped.
+    newtodo=$(echo "$newtodo" | sed "s${TODOTXT_SED_SEP}${pattern}${TODOTXT_SED_SEP}${input//$TODOTXT_SED_SEP/\\$TODOTXT_SED_SEP}${TODOTXT_SED_SEP}g") || exit 1
 }
 
 typeset -a patterns=()
